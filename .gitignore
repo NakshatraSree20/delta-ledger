@@ -12,3 +12,4 @@ dist/
 venv/
 .coverage
 htmlcov/
+.presentation_build/

@@ -2,6 +2,22 @@
 
 DeltaLedger records versions of changing datasets, compares rows and schemas, and shows how upstream corrections affect saved indicators. It is a data provenance and revision-impact workbench, separate from API uptime monitoring.
 
+## Technology
+
+- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Lucide
+- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
+- **Metadata:** PostgreSQL 16, SQLAlchemy 2.0
+- **Raw snapshots:** RustFS 1.0.7 S3-compatible storage, Boto3
+- **Workers and delivery:** Redis 7, Celery 5.4, Kombu, Docker Compose, Nginx
+
+## What makes this implementation distinct
+
+DeltaLedger ties original bytes and SHA-256 identity to version metadata, primary-key row diffs, field-level before/after values, and recalculated indicators. Identical bytes are deduplicated, and a failed scan leaves the last successful snapshot accessible. This is a project-specific implementation, not a claim that no comparable data-lineage products exist.
+
+## Captured demo result
+
+The local dashboard showed **1 tracked source**, **4 rows**, **3 changed rows**, and **0 scan errors**. Its seeded comparison showed total value **177,100 → 162,700 (−14,400)** and permit count **450 → 427 (−23)**, with one row added, one removed, and one updated. These are reproducible demo values, not live external dataset claims.
+
 ## Run it
 
 1. Copy `.env.example` to `.env` and replace the database and object-store credentials. RustFS provides the local S3-compatible snapshot store.
@@ -31,6 +47,6 @@ Use HTTPS, private object-store credentials, and an authenticated deployment bou
 
 ## Project handoff
 
+- [Detailed project walkthrough (PowerPoint)](docs/DeltaLedger_Detailed_Project_Overview.pptx)
 - [Detailed documentation (Markdown)](docs/PROJECT_DOCUMENTATION.md)
 - [Formatted documentation (Word)](docs/PROJECT_DOCUMENTATION.docx)
-- [Project overview presentation](docs/DeltaLedger_Project_Overview.pptx)
