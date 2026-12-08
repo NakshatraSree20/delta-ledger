@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">DeltaLedger seeded demo results</title>
+  <desc id="desc">One tracked source and four rows. Three rows changed with zero scan errors. Total value changed from 177,100 to 162,700, a decrease of 14,400. Permit count changed from 450 to 427, a decrease of 23. The row comparison includes one added, one removed and one updated row.</desc>
+  <rect width="1200" height="610" rx="24" fill="#0C1826"/>
+  <text x="58" y="68" fill="#41D6B4" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">SEEDED DEMO • RECORDED COMPARISON</text>
+  <text x="58" y="119" fill="#F4F7FA" font-family="Arial, sans-serif" font-size="34" font-weight="700">Dataset revision impact</text>
+  <text x="58" y="153" fill="#A9BAC9" font-family="Arial, sans-serif" font-size="17">DeltaLedger • version 1 compared with version 2</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="58" y="188" width="250" height="92" rx="14" fill="#142436" stroke="#2B4155"/>
+    <text x="80" y="222" fill="#A9BAC9" font-size="14">TRACKED SOURCE</text>
+    <text x="80" y="259" fill="#F4F7FA" font-size="30" font-weight="700">1</text>
+    <rect x="326" y="188" width="250" height="92" rx="14" fill="#142436" stroke="#2B4155"/>
+    <text x="348" y="222" fill="#A9BAC9" font-size="14">ROWS COMPARED</text>
+    <text x="348" y="259" fill="#F4F7FA" font-size="30" font-weight="700">4</text>
+    <rect x="594" y="188" width="250" height="92" rx="14" fill="#142436" stroke="#2B4155"/>
+    <text x="616" y="222" fill="#A9BAC9" font-size="14">ROWS CHANGED</text>
+    <text x="616" y="259" fill="#41D6B4" font-size="30" font-weight="700">3</text>
+    <rect x="862" y="188" width="280" height="92" rx="14" fill="#142436" stroke="#2B4155"/>
+    <text x="884" y="222" fill="#A9BAC9" font-size="14">SCAN ERRORS</text>
+    <text x="884" y="259" fill="#41D6B4" font-size="30" font-weight="700">0</text>
+
+    <rect x="58" y="305" width="528" height="176" rx="16" fill="#142436" stroke="#2B4155"/>
+    <text x="84" y="343" fill="#A9BAC9" font-size="14" font-weight="700" letter-spacing="1">TOTAL VALUE</text>
+    <text x="84" y="400" fill="#F4F7FA" font-size="30" font-weight="700">177,100</text>
+    <text x="274" y="400" fill="#41D6B4" font-size="25" font-weight="700">→</text>
+    <text x="326" y="400" fill="#F4F7FA" font-size="30" font-weight="700">162,700</text>
+    <text x="84" y="447" fill="#FFAE73" font-size="20" font-weight="700">−14,400</text>
+    <text x="180" y="447" fill="#A9BAC9" font-size="15">change between versions</text>
+
+    <rect x="614" y="305" width="528" height="176" rx="16" fill="#142436" stroke="#2B4155"/>
+    <text x="640" y="343" fill="#A9BAC9" font-size="14" font-weight="700" letter-spacing="1">PERMIT COUNT</text>
+    <text x="640" y="400" fill="#F4F7FA" font-size="30" font-weight="700">450</text>
+    <text x="786" y="400" fill="#41D6B4" font-size="25" font-weight="700">→</text>
+    <text x="840" y="400" fill="#F4F7FA" font-size="30" font-weight="700">427</text>
+    <text x="640" y="447" fill="#FFAE73" font-size="20" font-weight="700">−23</text>
+    <text x="695" y="447" fill="#A9BAC9" font-size="15">change between versions</text>
+
+    <rect x="58" y="505" width="1084" height="58" rx="12" fill="#102A3A"/>
+    <text x="84" y="541" fill="#F4F7FA" font-size="16" font-weight="700">ROW DIFF</text>
+    <text x="252" y="541" fill="#41D6B4" font-size="16">1 added</text>
+    <text x="429" y="541" fill="#6AA7F7" font-size="16">1 removed</text>
+    <text x="638" y="541" fill="#FFAE73" font-size="16">1 updated</text>
+    <text x="884" y="541" fill="#A9BAC9" font-size="14">Recorded demo values • not live external data</text>
+  </g>
+</svg>

@@ -2,21 +2,32 @@
 
 DeltaLedger records versions of changing datasets, compares rows and schemas, and shows how upstream corrections affect saved indicators. It is a data provenance and revision-impact workbench, separate from API uptime monitoring.
 
-## Technology
+## Technology stack
 
-- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Lucide
-- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
-- **Metadata:** PostgreSQL 16, SQLAlchemy 2.0
-- **Raw snapshots:** RustFS 1.0.7 S3-compatible storage, Boto3
-- **Workers and delivery:** Redis 7, Celery 5.4, Kombu, Docker Compose, Nginx
+> **React + TypeScript · FastAPI · PostgreSQL · RustFS · Redis + Celery**
+
+![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![FastAPI 0.115](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![RustFS 1.0.7](https://img.shields.io/badge/RustFS-1.0.7-7B61FF)
+![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Celery 5.4](https://img.shields.io/badge/Celery-5.4-37814A)
+
+**Frontend:** Vite 6.4 and Lucide · **API:** Uvicorn and Pydantic Settings · **Metadata:** SQLAlchemy 2.0 · **Object storage:** S3-compatible RustFS with Boto3 · **Delivery:** Docker Compose and Nginx
 
 ## What makes this implementation distinct
 
 DeltaLedger ties original bytes and SHA-256 identity to version metadata, primary-key row diffs, field-level before/after values, and recalculated indicators. Identical bytes are deduplicated, and a failed scan leaves the last successful snapshot accessible. This is a project-specific implementation, not a claim that no comparable data-lineage products exist.
 
-## Captured demo result
+## Results
 
-The local dashboard showed **1 tracked source**, **4 rows**, **3 changed rows**, and **0 scan errors**. Its seeded comparison showed total value **177,100 → 162,700 (−14,400)** and permit count **450 → 427 (−23)**, with one row added, one removed, and one updated. These are reproducible demo values, not live external dataset claims.
+The recorded seeded comparison contains **1 tracked source**, **4 rows**, **3 changed rows**, and **0 scan errors**. Total value changed from **177,100 to 162,700 (−14,400)** and permit count changed from **450 to 427 (−23)**; the row diff contains one addition, one removal, and one update. These are reproducible demo values, not live external dataset claims.
+
+![DeltaLedger seeded demo results summary](docs/delta-ledger-demo-results.svg)
+
+The graphic summarizes the recorded seeded comparison. It is not a dashboard screenshot. The local dashboard currently needs its API services running to display live results.
 
 ## Run it
 
@@ -25,11 +36,6 @@ The local dashboard showed **1 tracked source**, **4 rows**, **3 changed rows**,
 3. Open http://localhost:5180. API docs: http://localhost:8010/docs.
 
 The demo source starts at version 1. Use **Scan now** to fetch version 2 and see a revised historical figure, one new row, a removed row, and metric impact. The worker repeats scans on a schedule.
-
-## Verify
-
-- Backend: `cd backend; python -m pip install -r requirements.txt; python -m pytest`
-- Frontend: `cd frontend; npm ci; npm run build`
 
 ## How it works
 
